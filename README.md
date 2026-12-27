@@ -31,3 +31,13 @@ sh astronomy.sh stop
 The wrapper requests the relaylab Compose project and prints the downloaded Git revision. It reuses shop/ on subsequent runs. Upstream instructions at https://opentelemetry.io/docs/demo/docker-deployment/
 
 This optional environment is separate from the Python experiment. Docker startup and shutdown remain unverified here. The next milestone is a read-only observer that compares storefront responses with container state before enabling any remediation.
+
+## Live recovery checkpoint (v0.5.0)
+
+The existing relaylab Compose stack can stay in its original folder. Run Python from this Git checkout. Use python3 phase5.py watch for read-only observation. The optional apply mode can reverse an intentional catalog stop during its two-minute window. Use only on the dedicated demo. The controller handles one exited product catalog with a working storefront. It does not diagnose arbitrary incidents.
+
+The validated drill lives in drill.py here. The old Downloads copy called drill.py has a cleanup bug. Do not use that old file.
+
+## Development
+
+After cloning, run git config --local core.hooksPath .githooks to enable staged-file tests. Run python3 -m unittest discover -v for local tests. The Docker interactions in these tests are mocked. GitHub Actions runs the suite on pushes and pull requests once published and enabled. Reports, credentials and the upstream shop stay outside version control.

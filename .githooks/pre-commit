@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+git diff --cached --check
+tree=$(git write-tree)
+if git ls-tree -r --name-only "$tree" | grep -E '(^|/)(reports|shop|\.venv)/|(^|/)\.env($|\.)|\.(pem|key|bundle)$'; then
+    echo "Remove private or generated files from staging." >&2
+    exit 1
+fi
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+git archive -o "$tmp/staged.tar" "$tree"
+tar -xf "$tmp/staged.tar" -C "$tmp"
+(cd "$tmp" && python3 -m unittest discover -q)

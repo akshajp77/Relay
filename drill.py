@@ -10,6 +10,13 @@ from guard import CATALOG, docker, inspect_service, probe, emit
 API = "/api/products?currencyCode=USD"
 
 
+def catalog_state(target):
+    current = inspect_service(CATALOG)
+    if current["id"] != target:
+        raise RuntimeError("Catalog container changed during drill")
+    return current
+
+
 def drill(execute=False):
     endpoint = os.environ.get("DOCKER_HOST") or docker(
         "context", "inspect", "--format", "{{.Endpoints.docker.Host}}")
@@ -30,7 +37,7 @@ def drill(execute=False):
     try:
         docker("stop", "--timeout", "5", target)
         for attempt in range(4):
-            current = inspect_service(target)
+            current = catalog_state(target)
             if current["state"] != "exited":
                 break
             api = probe(API)
@@ -42,15 +49,15 @@ def drill(execute=False):
     finally:
         # Restore only the exact container this experiment deliberately stopped.
         try:
-            if inspect_service(target)["state"] == "exited":
-                docker("start", target)
+            # Cleanup must still run when inspection fails. ID was validated at preflight.
+            docker("start", target)
         except Exception:
             print("Check Docker Desktop. If still stopped, run: docker start", target)
             raise
     restored = time.monotonic()
     emit(stage="restore", reason="detected" if failures >= 3 else "safety cleanup")
     while time.monotonic() - restored < 90:
-        current = inspect_service(target)
+        current = catalog_state(target)
         if (current["state"] == "running" and current["health"] == "healthy"
                 and current["started"] != initial["started"]
                 and probe(API)["status"] == "ok" and probe("/")["status"] == "ok"):

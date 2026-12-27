@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Rank observed failures by dependency reach and timing. Added a sanitized replay and regression tests.
+
 ## 0.5.0
 
 - Separated the catalog fault injector from the one-shot recovery controller.

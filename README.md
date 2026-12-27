@@ -1,5 +1,23 @@
 # Relay
-A local fault-injection lab for a small order service. Python 3.10+ on macOS or Linux. No packages, keys, network or Docker needed for the first experiment.
+Relay monitors a local microservices shop, restores an exited catalog container during controlled experiments and ranks likely failure sources from recorded observations.
+
+## Replay a real incident
+
+```sh
+python3 diagnose.py examples/catalog.jsonl
+python3 -m unittest discover -v
+```
+
+The included watch log omits container identifiers and shifts the timestamps to a fictional date. The catalog API failed first. Two seconds later Docker reported the catalog had exited. Relay verified recovery 14.402 seconds after the first failed request and 12.362 seconds after the first qualifying exit sample.
+
+Use python3 diagnose.py reports/watch.jsonl for your own controller history or pass reports/observations.jsonl for broader service coverage. Use one chronological log at a time. Analysis is read-only.
+
+### How ranking works
+
+The graph is a manually selected subset of Astronomy Shop dependencies. Only observed failures become candidates. An exit contributes 5 points, an unhealthy check 3, and a failed endpoint 1. Only the strongest signal counts. Each affected caller reachable through the graph adds 2 points and another 1 if the candidate appeared first or tied. Scores rank hypotheses within one incident. They are not probabilities. Logs alone cannot establish why a container exited, and simultaneous unrelated faults may be grouped.
+
+## Local fault lab
+ Python 3.10+ on macOS or Linux. No packages, keys, network or Docker needed for the first experiment.
 
 ## Run from this folder
 ```sh

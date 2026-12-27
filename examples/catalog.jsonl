@@ -1,0 +1,17 @@
+{"at": "2000-01-01T00:00:00+00:00", "event": "ARMED"}
+{"at": "2000-01-01T00:00:00.023106+00:00", "event": "sample", "container": "running", "storefront": "ok", "catalog": "ok", "failures": 0}
+{"at": "2000-01-01T00:00:02.062069+00:00", "event": "sample", "container": "running", "storefront": "ok", "catalog": "ok", "failures": 0}
+{"at": "2000-01-01T00:00:04.115205+00:00", "event": "sample", "container": "running", "storefront": "ok", "catalog": "ok", "failures": 0}
+{"at": "2000-01-01T00:00:06.165406+00:00", "event": "sample", "container": "running", "storefront": "ok", "catalog": "ok", "failures": 0}
+{"at": "2000-01-01T00:00:08.204045+00:00", "event": "sample", "container": "running", "storefront": "ok", "catalog": "ok", "failures": 0}
+{"at": "2000-01-01T00:00:10.250862+00:00", "event": "sample", "container": "running", "storefront": "ok", "catalog": "probe failed", "failures": 0}
+{"at": "2000-01-01T00:00:12.290326+00:00", "event": "sample", "container": "exited", "storefront": "ok", "catalog": "probe failed", "failures": 1}
+{"at": "2000-01-01T00:00:14.330025+00:00", "event": "sample", "container": "exited", "storefront": "ok", "catalog": "probe failed", "failures": 2}
+{"at": "2000-01-01T00:00:16.365922+00:00", "event": "sample", "container": "exited", "storefront": "ok", "catalog": "probe failed", "failures": 3}
+{"at": "2000-01-01T00:00:16.382053+00:00", "event": "START"}
+{"at": "2000-01-01T00:00:16.496528+00:00", "event": "verify", "health": "starting", "catalog": "probe failed", "successes": 0}
+{"at": "2000-01-01T00:00:18.536208+00:00", "event": "verify", "health": "starting", "catalog": "ok", "successes": 0}
+{"at": "2000-01-01T00:00:20.577696+00:00", "event": "verify", "health": "starting", "catalog": "ok", "successes": 0}
+{"at": "2000-01-01T00:00:22.620092+00:00", "event": "verify", "health": "healthy", "catalog": "ok", "successes": 1}
+{"at": "2000-01-01T00:00:24.652307+00:00", "event": "verify", "health": "healthy", "catalog": "ok", "successes": 2}
+{"at": "2000-01-01T00:00:24.652528+00:00", "event": "RECOVERED", "seconds_since_first_failed_sample": 12.362}
